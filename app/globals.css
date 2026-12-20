@@ -62,3 +62,36 @@ h1, h2, h3 { font-family: var(--font-bodoni), serif; font-style: italic; font-we
 .stub a { color: var(--indigo); }
 .foot { text-align: center; padding: 2rem 1rem 3rem; font-size: .85rem; display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; }
 .booth + .foot { margin-top: -5rem; position: relative; }
+
+/* Theatre overlay. Sky and lot are placeholders until the approved plates arrive. */
+.theatre { position: fixed; inset: 0; z-index: 50; overflow: hidden; outline: none; --bg1: #0e1630; --bg2: #1b2547; --glow: #f2c36b; --ink: #f6f0e6; background: var(--bg1); color: var(--ink); }
+.theatre[data-theme="day"] { --bg1: #dce6f2; --bg2: #cfc8bc; --glow: #fff6dc; --ink: #14161c; }
+.theatre .sky { position: absolute; inset: 0 0 38% 0; background: linear-gradient(var(--bg1), var(--bg2) 85%, #d98a5b); }
+.theatre[data-theme="day"] .sky { background: linear-gradient(#dce6f2, #eef2f6); }
+.theatre .lot { position: absolute; inset: 62% 0 0 0; background: linear-gradient(#14161c, #0b0c10); }
+.theatre[data-theme="day"] .lot { background: linear-gradient(#cfc8bc, #a9a296); }
+.theatre::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45)); }
+.theatre[data-static="true"]::before { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(0deg, #fff 0 1px, #000 1px 3px); animation: flick .12s steps(2) infinite; }
+@keyframes flick { 50% { transform: translateY(2px); } }
+.screen { position: absolute; left: 12%; right: 12%; top: 5%; height: 56%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(ellipse, #ffe9b8, #f2c36b 70%); color: #14161c; border: 6px solid #0b0c10; box-shadow: 0 0 80px rgba(242,195,107,.45); }
+.theatre[data-theme="day"] .screen { background: #fbfaf6; box-shadow: none; }
+.slide { all: unset; cursor: pointer; display: block; padding: 1.5rem; max-width: 90%; }
+.slide:focus-visible { outline: 2px solid #14161c; outline-offset: 6px; }
+.slide .label { color: #6b4f1f; }
+.slide h2 { font-size: clamp(1.6rem, 5vw, 3.4rem); margin: .4rem 0; }
+.card-pop { position: absolute; inset: 8% 8%; background: var(--cream); color: var(--indigo); padding: 1.2rem; overflow: auto; text-align: left; border-radius: 4px; }
+.card-pop a, .card-pop button { color: var(--indigo); }
+.card-pop .row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .8rem; }
+.dash { position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem 1rem 1.2rem; background: linear-gradient(#f25c9e, #c9407f); border-top: 3px solid #ffd0e3; display: grid; gap: .7rem; justify-items: center; }
+.radio, .controls { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.radio { background: linear-gradient(#e8e8ea, #9a9aa0); padding: .5rem; border-radius: 6px; }
+.dash button, .dash .end { font: inherit; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; border: 0; border-radius: 3px; padding: .6rem .9rem;
+  background: #14161c; color: var(--cream); text-decoration: none; min-height: 2.5rem; display: inline-grid; place-items: center; }
+.dash button[aria-pressed="true"] { background: var(--champagne); color: #14161c; }
+.dash button:focus-visible, .dash .end:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .screen { left: 3%; right: 3%; top: 3%; height: 52%; }
+  .theatre .lot { inset: 55% 0 0 0; }
+}

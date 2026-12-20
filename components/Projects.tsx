@@ -1,4 +1,4 @@
-import { visible, type Channel } from "@/lib/content";
+import { shownResult, visible, type Channel } from "@/lib/content";
 import { Tbc } from "./Tbc";
 
 export function Projects({ channel }: { channel: Channel }) {
@@ -8,9 +8,9 @@ export function Projects({ channel }: { channel: Channel }) {
         <article key={p.slug} className="card" id={p.slug}>
           <h3>{p.title}</h3>
           <p>{p.line}</p>
-          {p.result ? (
+          {shownResult(p) ? (
             <p className="proof">
-              {p.result} {p.resultSource ? `Source: ${p.resultSource}.` : <Tbc what="source for this number" />}
+              {shownResult(p)} {p.resultSource ? `Source: ${p.resultSource}.` : <Tbc what="source for this number" />}
             </p>
           ) : (
             <Tbc what="proof or result" />

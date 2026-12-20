@@ -208,3 +208,15 @@ export const visible = (c: Channel) => c.projects.filter((p) => !p.hold);
 export const getChannel = (slug: string) => channels.find((c) => c.slug === slug);
 export const profileLinks = () =>
   Object.entries(person.links).filter((e): e is [string, string] => !!e[1]);
+
+// A number only ships once it has a source Vinita can point to. In development it still shows, with a marker.
+export const shownResult = (p: Project) =>
+  p.result && (p.resultSource || process.env.NODE_ENV !== "production") ? p.result : null;
+
+// Plain data for the client theatre, so no held project or unsourced number reaches the browser.
+export const theatreData = () =>
+  channels.map((c) => ({
+    slug: c.slug, name: c.name, tagline: c.tagline, plays: c.plays,
+    projects: visible(c).map((p) => ({ slug: p.slug, title: p.title, line: p.line, result: shownResult(p), link: p.link })),
+  }));
+export type TheatreChannel = ReturnType<typeof theatreData>[number];

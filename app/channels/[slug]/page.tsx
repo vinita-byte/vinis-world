@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { channels, getChannel, person, visible } from "@/lib/content";
+import { channels, getChannel, person, theatreData, visible } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { Projects } from "@/components/Projects";
+import { TheatreLoader } from "@/components/TheatreLoader";
 import { Footer } from "@/components/Footer";
 
+export const instant = false; // every slug is known at build time, so nothing streams
 export const generateStaticParams = () => channels.map((c) => ({ slug: c.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/channels/[slug]">): Promise<Metadata> {
@@ -34,6 +36,7 @@ export default async function ChannelPage({ params }: PageProps<"/channels/[slug
         <h1>{c.name}</h1>
         <p>{c.tagline}</p>
         <p><strong>What plays:</strong> {c.plays}</p>
+        <TheatreLoader channels={theatreData()} start={c.slug} booking={person.booking} />
         <h2>Now showing</h2>
         <Projects channel={c} />
         <h2>Other channels</h2>

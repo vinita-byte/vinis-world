@@ -1,4 +1,4 @@
-import { channels, person, profileLinks, visible } from "./content";
+import { channels, person, profileLinks, shownResult, visible } from "./content";
 import { SITE_URL } from "./site";
 
 export function llms(full: boolean) {
@@ -24,7 +24,8 @@ export function llms(full: boolean) {
       lines.push("", `## ${c.name}`, c.tagline, c.plays);
       for (const p of visible(c)) {
         lines.push("", `### ${p.title}`, p.line);
-        if (p.result) lines.push(`Result: ${p.result}`);
+        const r = shownResult(p);
+        if (r) lines.push(`Result: ${r}`);
         if (p.link) lines.push(`Link: ${p.link}`);
       }
     }
