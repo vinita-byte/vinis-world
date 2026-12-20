@@ -63,42 +63,44 @@ export default function Theatre({
   return (
     <div ref={root} tabIndex={-1} className="theatre" data-theme={night ? "night" : "day"} data-static={staticOn}
       role="dialog" aria-modal="true" aria-label={`Vini’s World, ${ch.name} channel`} onKeyDown={onKey}>
-      {/* Placeholder scene. The approved photographic plates replace .sky and .lot. */}
-      <div className="sky" /><div className="lot" />
+      <div className="stage">
+        <div className="plate" aria-hidden="true" />
+        <section className="screen" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+          onFocus={() => setHover(true)} onBlur={() => setHover(false)} aria-live="polite">
+          {slide ? (
+            <button className="slide" onClick={() => setCard(true)} aria-label={`Open details for ${slide.title}`}>
+              <span className="label">{ch.name} · {si + 1} of {ch.projects.length}</span>
+              <h2>{slide.title}</h2>
+              <p>{slide.line}</p>
+            </button>
+          ) : (
+            <div className="slide"><span className="label">{ch.name}</span><h2>{ch.tagline}</h2></div>
+          )}
+        </section>
+        <div className="grain" aria-hidden="true" />
+      </div>
 
-      <section className="screen" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-        onFocus={() => setHover(true)} onBlur={() => setHover(false)} aria-live="polite">
-        {slide ? (
-          <button className="slide" onClick={() => setCard(true)} aria-label={`Open details for ${slide.title}`}>
-            <span className="label">{ch.name} · {si + 1} of {ch.projects.length}</span>
-            <h2>{slide.title}</h2>
-            <p>{slide.line}</p>
-          </button>
-        ) : (
-          <div className="slide"><span className="label">{ch.name}</span><h2>{ch.tagline}</h2></div>
-        )}
-        {card && slide && (
-          <div className="card-pop" role="group" aria-label={slide.title}>
-            <h3>{slide.title}</h3>
-            <p>{slide.line}</p>
-            {slide.result && <p className="proof">{slide.result}</p>}
-            <div className="row">
-              {slide.link && <a href={slide.link}>See it</a>}
-              <button onClick={() => setCard(false)}>Close</button>
-            </div>
+      {card && slide && (
+        <div className="card-pop" role="group" aria-label={slide.title}>
+          <h3>{slide.title}</h3>
+          <p>{slide.line}</p>
+          {slide.result && <p className="proof">{slide.result}</p>}
+          <div className="row">
+            {slide.link && <a href={slide.link}>See it</a>}
+            <button onClick={() => setCard(false)}>Close</button>
           </div>
-        )}
-        {glovebox && (
-          <div className="card-pop" role="group" aria-label="Glovebox, the full service list">
-            <h3>Glovebox</h3>
-            <ul>{channels.map((c) => <li key={c.slug}><strong>{c.name}:</strong> {c.plays}</li>)}</ul>
-            <div className="row">
-              <a href={booking}>Book a free 30 minute call</a>
-              <button onClick={() => setGlovebox(false)}>Close</button>
-            </div>
+        </div>
+      )}
+      {glovebox && (
+        <div className="card-pop" role="group" aria-label="Glovebox, the full service list">
+          <h3>Glovebox</h3>
+          <ul>{channels.map((c) => <li key={c.slug}><strong>{c.name}:</strong> {c.plays}</li>)}</ul>
+          <div className="row">
+            <a href={booking}>Book a free 30 minute call</a>
+            <button onClick={() => setGlovebox(false)}>Close</button>
           </div>
-        )}
-      </section>
+        </div>
+      )}
 
       <div className="dash">
         <div className="radio" role="group" aria-label="Channels">

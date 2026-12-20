@@ -15,12 +15,12 @@ h1, h2, h3 { font-family: var(--font-bodoni), serif; font-style: italic; font-we
 .label { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--champagne); }
 .tbc { background: #5a1f3a; color: #fff; font-size: .75rem; padding: 0 .4rem; border-radius: 3px; }
 
-/* Box office. Placeholder plate: replace the background with the approved photographic plate. */
+/* Box office. The approved night plate sits behind a dark scrim so the real HTML text stays readable. */
 .booth {
   min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 2rem 1rem 6rem;
   background:
-    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(217,138,91,.45), transparent 70%),
-    linear-gradient(var(--indigo), var(--indigo-2) 70%, var(--asphalt));
+    linear-gradient(rgba(10,14,30,.72), rgba(10,14,30,.55) 45%, rgba(10,14,30,.85)),
+    url(/plates/boxoffice-night.jpg) center 30% / cover no-repeat, var(--indigo);
 }
 .marquee {
   display: inline-block; padding: 2.5rem 3rem 2rem; border: 2px solid var(--champagne); border-radius: 6px;
@@ -63,35 +63,47 @@ h1, h2, h3 { font-family: var(--font-bodoni), serif; font-style: italic; font-we
 .foot { text-align: center; padding: 2rem 1rem 3rem; font-size: .85rem; display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; }
 .booth + .foot { margin-top: -5rem; position: relative; }
 
-/* Theatre overlay. Sky and lot are placeholders until the approved plates arrive. */
-.theatre { position: fixed; inset: 0; z-index: 50; overflow: hidden; outline: none; --bg1: #0e1630; --bg2: #1b2547; --glow: #f2c36b; --ink: #f6f0e6; background: var(--bg1); color: var(--ink); }
-.theatre[data-theme="day"] { --bg1: #dce6f2; --bg2: #cfc8bc; --glow: #fff6dc; --ink: #14161c; }
-.theatre .sky { position: absolute; inset: 0 0 38% 0; background: linear-gradient(var(--bg1), var(--bg2) 85%, #d98a5b); }
-.theatre[data-theme="day"] .sky { background: linear-gradient(#dce6f2, #eef2f6); }
-.theatre .lot { position: absolute; inset: 62% 0 0 0; background: linear-gradient(#14161c, #0b0c10); }
-.theatre[data-theme="day"] .lot { background: linear-gradient(#cfc8bc, #a9a296); }
-.theatre::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45)); }
+/* Theatre overlay. The stage holds the approved photographic plate and the screen sits exactly over the plate's screen. */
+.theatre { position: fixed; inset: 0; z-index: 50; overflow: hidden; outline: none; --glow: #f2c36b; --ink: #f6f0e6; background: #0b0f1d; color: var(--ink); }
+.theatre[data-theme="day"] { --glow: #fff6dc; --ink: #14161c; background: #cfd6d9; }
+.stage { --ar: 1.7778; --w: max(100vw, calc(100dvh * var(--ar))); position: absolute; bottom: 0; left: 50%; width: var(--w); height: calc(var(--w) / var(--ar)); margin-left: calc(var(--w) / -2); animation: sway 18s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.theatre[data-theme="day"] .stage { --ar: 1.75; }
+@keyframes sway { from { transform: rotate(-.18deg) scale(1.015); } to { transform: rotate(.18deg) translateY(-.3%) scale(1.015); } }
+.plate { position: absolute; inset: 0; background: url(/plates/night-desktop.jpg) center / 100% 100% no-repeat; }
+.theatre[data-theme="day"] .plate { background-image: url(/plates/day-desktop.jpg); }
+.screen { container-type: inline-size; position: absolute; left: 19%; width: 62%; top: 10.2%; height: 52.5%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(ellipse, rgba(255,236,190,.93), rgba(242,195,107,.9) 75%); color: #14161c; animation: flicker 6s steps(1) infinite; }
+.theatre[data-theme="day"] .screen { background: rgba(251,248,238,.94); }
+@keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: .93; } 49% { opacity: 1; } 83% { opacity: .96; } 84% { opacity: 1; } }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.theatre::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.4)); }
 .theatre[data-static="true"]::before { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .5;
   background: repeating-linear-gradient(0deg, #fff 0 1px, #000 1px 3px); animation: flick .12s steps(2) infinite; }
 @keyframes flick { 50% { transform: translateY(2px); } }
-.screen { position: absolute; left: 12%; right: 12%; top: 5%; height: 56%; display: grid; place-items: center; text-align: center;
-  background: radial-gradient(ellipse, #ffe9b8, #f2c36b 70%); color: #14161c; border: 6px solid #0b0c10; box-shadow: 0 0 80px rgba(242,195,107,.45); }
-.theatre[data-theme="day"] .screen { background: #fbfaf6; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .stage, .screen { animation: none; } }
 .slide { all: unset; cursor: pointer; display: block; padding: 1.5rem; max-width: 90%; }
 .slide:focus-visible { outline: 2px solid #14161c; outline-offset: 6px; }
 .slide .label { color: #6b4f1f; }
-.slide h2 { font-size: clamp(1.6rem, 5vw, 3.4rem); margin: .4rem 0; }
-.card-pop { position: absolute; inset: 8% 8%; background: var(--cream); color: var(--indigo); padding: 1.2rem; overflow: auto; text-align: left; border-radius: 4px; }
+.slide { padding: 4cqw; max-width: 92%; }
+.slide .label { font-size: clamp(.55rem, 1.5cqw, .8rem); }
+.slide h2 { font-size: clamp(.9rem, 4.6cqw, 3.4rem); margin: .3em 0; }
+.slide p { font-size: clamp(.65rem, 2cqw, 1.1rem); margin: 0; }
+.card-pop { position: absolute; z-index: 20; inset: 8% 8% 26% 8%; background: var(--cream); color: var(--indigo); padding: 1.2rem; overflow: auto; text-align: left; border-radius: 4px; }
 .card-pop a, .card-pop button { color: var(--indigo); }
 .card-pop .row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .8rem; }
-.dash { position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem 1rem 1.2rem; background: linear-gradient(#f25c9e, #c9407f); border-top: 3px solid #ffd0e3; display: grid; gap: .7rem; justify-items: center; }
+.dash { position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem 1rem 1.2rem; background: linear-gradient(transparent, rgba(20,8,16,.55) 40%); display: grid; gap: .7rem; justify-items: center; }
 .radio, .controls { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 .radio { background: linear-gradient(#e8e8ea, #9a9aa0); padding: .5rem; border-radius: 6px; }
 .dash button, .dash .end { font: inherit; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; border: 0; border-radius: 3px; padding: .6rem .9rem;
   background: #14161c; color: var(--cream); text-decoration: none; min-height: 2.5rem; display: inline-grid; place-items: center; }
 .dash button[aria-pressed="true"] { background: var(--champagne); color: #14161c; }
 .dash button:focus-visible, .dash .end:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-@media (max-width: 640px) {
-  .screen { left: 3%; right: 3%; top: 3%; height: 52%; }
-  .theatre .lot { inset: 55% 0 0 0; }
+@media (max-aspect-ratio: 1/1) {
+  .stage { --ar: .5714; }
+  .theatre[data-theme="day"] .stage { --ar: .5714; }
+  .plate { background-image: url(/plates/night-phone.jpg); }
+  .theatre[data-theme="day"] .plate { background-image: url(/plates/day-phone.jpg); }
+  .screen { left: 7%; width: 87.5%; top: 23.7%; height: 28.2%; }
 }
+@media (max-width: 640px) { .card-pop { inset: 6% 5% 30% 5%; } }
